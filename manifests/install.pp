@@ -29,9 +29,10 @@ class homeassistant::install (
 
   class { 'python':
     ensure  => present,
-    version => 'system',
+    version => '3',
     pip     => 'present',
     dev     => 'present',
+    venv    => 'present',
   }
 
   python::pyvenv { $home:
