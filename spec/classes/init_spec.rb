@@ -21,6 +21,7 @@ describe 'homeassistant' do
         end
 
         it { is_expected.to contain_class('homeassistant') }
+        it { is_expected.to contain_class('python').with_version('3').with_venv('present') }
         it { is_expected.to contain_user('homeassistant').with_home('/srv/homeassistant') }
         it { is_expected.to contain_user('homeassistant').with_system(true) }
         it { is_expected.to contain_user('homeassistant').with_gid('homeassistant') }
