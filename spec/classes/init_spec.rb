@@ -21,14 +21,13 @@ describe 'homeassistant' do
         end
 
         it { is_expected.to contain_class('homeassistant') }
-        it { is_expected.to contain_class('python').with_version('3').with_venv('present') }
         it { is_expected.to contain_user('homeassistant').with_home('/srv/homeassistant') }
         it { is_expected.to contain_user('homeassistant').with_system(true) }
         it { is_expected.to contain_user('homeassistant').with_gid('homeassistant') }
         it { is_expected.to contain_group('homeassistant').with_system(true) }
         it { is_expected.to contain_file('/etc/homeassistant').with_ensure('directory') }
         it { is_expected.to contain_file('/etc/homeassistant').with_owner('homeassistant') }
-        it { is_expected.to contain_class('python') }
+        it { is_expected.to contain_class('python').with_version('3').with_venv('present') }
         it { is_expected.to contain_python__pyvenv('/srv/homeassistant') }
         it { is_expected.to contain_systemd__unit_file('homeassistant.service').with_content(%r{^User=homeassistant}) }
         it { is_expected.to contain_systemd__unit_file('homeassistant.service').with_content(%r{^ExecStart=/srv/homeassistant/bin/hass -c "/etc/homeassistant"}) }
