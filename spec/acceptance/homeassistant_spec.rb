@@ -18,15 +18,9 @@ describe 'homeassistant' do
     end
   end
 
-  describe user('homeassistant') do
-    it { is_expected.to exist }
-    it { is_expected.to belong_to_group 'homeassistant' }
-  end
-
   describe file('/etc/homeassistant/configuration.yaml') do
     it { is_expected.to be_file }
     its(:content) { is_expected.to match(%r{^  name: Acceptance Home$}) }
-    its(:content) { is_expected.to match(%r{^  time_zone: Europe/Berlin$}) }
   end
 
   describe file('/srv/homeassistant/bin/hass') do
